@@ -1,7 +1,9 @@
 // Global variables
-let TOTAL = 25 * 60; // Default: 25 minutes
-let remaining = TOTAL;
+let focusTime = 25 * 60; // Default: 25 minutes
+let breakTime = 5 * 60; // Default: 5 minutes
+let remaining = focusTime;
 let interval = null;
+let isBreak = false;
 
 function toggleTimer() {
     interval = setInterval(() => {
@@ -9,8 +11,26 @@ function toggleTimer() {
         document.getElementById('time').textContent = formatTime(remaining);
         if (remaining <= 0) {
             clearInterval(interval);
+            switchPhase(); // Automatically switch to the next phase
         }
     }, 1000);
+}
+
+function switchPhase() {
+    isBreak = !isBreak;
+    const phaseLabel = document.getElementById('phase-label');
+    
+    if (isBreak) {
+        phaseLabel.textContent = "Break";
+        remaining = breakTime;
+    } else {
+        phaseLabel.textContent = "Focus";
+        remaining = focusTime;
+    }
+    
+    document.getElementById('time').textContent = formatTime(remaining);
+    // Automatically start the next phase
+    toggleTimer();
 }
 
 function formatTime(seconds) {
@@ -21,7 +41,9 @@ function formatTime(seconds) {
 
 function resetTimer() {
     clearInterval(interval);
-    remaining = TOTAL;
+    isBreak = false;
+    remaining = focusTime;
+    document.getElementById('phase-label').textContent = "Focus";
     document.getElementById('time').textContent = formatTime(remaining);
 }
 
@@ -30,12 +52,14 @@ function initializeModes() {
     const choice2 = document.getElementById("btn-50");
     
     choice1.addEventListener("click", () => {
-        TOTAL = 25 * 60;
+        focusTime = 25 * 60;
+        breakTime = 5 * 60;
         resetTimer();
     });
     
     choice2.addEventListener("click", () => {
-        TOTAL = 50 * 60;
+        focusTime = 50 * 60;
+        breakTime = 10 * 60;
         resetTimer();
     });
 }
@@ -43,7 +67,6 @@ function initializeModes() {
 function initializeButtons() {
     const startBtn = document.getElementById("btn-start");
     const resetBtn = document.getElementById("btn-reset");
-    const skipBtn = document.getElementById("btn-skip");
     
     startBtn.addEventListener("click", () => {
         if (!interval) {
@@ -57,18 +80,10 @@ function initializeButtons() {
     });
     
     resetBtn.addEventListener("click", () => {
+        clearInterval(interval);
+        interval = null;
         resetTimer();
-        clearInterval(interval);
-        interval = null;
         startBtn.textContent = "Start";
-    });
-    
-    skipBtn.addEventListener("click", () => {
-        clearInterval(interval);
-        interval = null;
-        remaining = TOTAL;
-        startBtn.textContent = "Start";
-        document.getElementById('time').textContent = formatTime(remaining);
     });
 }
 
