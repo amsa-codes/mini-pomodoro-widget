@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" ></script>
+        <title>Pomodoro Timer</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Laila:wght@300;400;500;600;700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="app">
+            <div class="title">
+                Pomodoro
+            </div>
+        
+            <div class="timer-card">
+                <div class="innerframe">
+                    <div class="frame-center">
+                        <span class="phase-label" id="phase-label">Focus</span>
+                        <span class="time-display" id="time"></span>                    
+                    </div>
+                </div>
+        
+                <div class="modes">
+                    <button class="mode-btn active" id="btn-25">25 / 5</button>
+                    <button class="mode-btn" id="btn-50">50 / 10</button>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="btn-start">Start</button>
+                    <button class="btn btn-icon" id="btn-reset" title="Reset">Reset</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

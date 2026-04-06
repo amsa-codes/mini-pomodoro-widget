@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+  -webkit-app-region: drag;
+  border-radius: 20px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 13.375rem;
+    padding: 1rem 1.0625rem;
+    border-radius: 0px;
+
+    background-image: url("outer-frame.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.8;
+}
+
+button,
+input,
+textarea,
+select {
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+}
+
+.title {
+
+    display: flex;
+    width: 157px;
+    aspect-ratio: 157/27;
+    padding: 0.25rem 0.625rem;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6.25rem;
+    border: 2px solid #CFDBE7;
+    background: #E0DABA;
+    color: var(--white, #FFF);
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+
+}
+
+.innerframe { 
+    display: flex;
+    width: 11.25rem;
+    height: 10.0625rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+    background-image: url("inner-frame.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+button {
+    width: 100%;
+    padding: 0.25rem 0.625rem;
+    border-radius: 6.25rem;
+    border: 2px solid #CFDBE7;
+    background:  #E0DABA;
+    color: var(--white, #FFF);
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.modes{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+controls{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
